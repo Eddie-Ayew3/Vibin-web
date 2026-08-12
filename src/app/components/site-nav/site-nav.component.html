@@ -1,0 +1,59 @@
+<header class="nav" [class.nav--scrolled]="scrolled()" aria-label="Primary">
+  <div class="nav__inner">
+    <a class="nav__brand" routerLink="/" aria-label="Vibin home" (click)="closeMenu()">
+      <span class="nav__brand-mark" aria-hidden="true">
+        <span class="nav__brand-dot"></span>
+      </span>
+      <span class="nav__brand-name">Vibin</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Section anchors">
+      @for (link of links; track link.href) {
+        <a class="nav__link" [href]="link.href">{{ link.label }}</a>
+      }
+    </nav>
+
+    <div class="nav__actions">
+      <a class="nav__cta btn-primary" routerLink="/waitlist" (click)="closeMenu()">
+        <span>Join the waitlist</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav__menu-btn"
+        [class.nav__menu-btn--open]="menuOpen()"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="nav-mobile-menu"
+        aria-label="Toggle menu"
+        (click)="toggleMenu()"
+      >
+        <span class="nav__menu-bar"></span>
+        <span class="nav__menu-bar"></span>
+        <span class="nav__menu-bar"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div
+    id="nav-mobile-menu"
+    class="nav__mobile"
+    [class.nav__mobile--open]="menuOpen()"
+    role="menu"
+    aria-label="Mobile navigation"
+  >
+    @for (link of links; track link.href) {
+      <a class="nav__mobile-link" [href]="link.href" role="menuitem" (click)="closeMenu()">
+        {{ link.label }}
+      </a>
+    }
+    <a
+      class="nav__mobile-cta btn-primary"
+      routerLink="/waitlist"
+      role="menuitem"
+      (click)="closeMenu()"
+    >
+      <span>Join the waitlist</span>
+    </a>
+  </div>
+</header>

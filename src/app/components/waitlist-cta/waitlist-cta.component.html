@@ -1,0 +1,54 @@
+<section class="section cta">
+  <div appScrollReveal class="cta__panel">
+    <div class="cta__glow" aria-hidden="true">
+      <span class="orb cta__orb cta__orb--1"></span>
+      <span class="orb cta__orb cta__orb--2"></span>
+    </div>
+
+    <div class="cta__content">
+      <span class="eyebrow">Early access · Accra</span>
+      <h2 class="cta__title">Be first to feel the vibe in Accra.</h2>
+      <p class="cta__lede">
+        Drop your email and we’ll let you in the moment Vibin goes live. No spam,
+        just the good stuff.
+      </p>
+
+      @if (!done()) {
+        <form class="cta__form" (ngSubmit)="submit()">
+          <div class="cta__field">
+            <input
+              type="email"
+              class="cta__input"
+              placeholder="you@example.com"
+              aria-label="Email address"
+              [value]="email()"
+              (input)="updateEmail($any($event.target).value)"
+              [attr.aria-invalid]="!!error()"
+            />
+            <button type="submit" class="btn-primary cta__submit" [disabled]="loading()">
+              @if (loading()) {
+                <span class="cta__spinner" aria-hidden="true"></span>
+                <span>Joining…</span>
+              } @else {
+                <span>Join the waitlist</span>
+              }
+            </button>
+          </div>
+          @if (error()) {
+            <p class="cta__error" role="alert">{{ error() }}</p>
+          }
+        </form>
+      } @else {
+        <div class="cta__success" role="status">
+          <span class="cta__success-icon" aria-hidden="true">✅</span>
+          <span>You’re on the list — we’ll be in touch. 🎉</span>
+        </div>
+      }
+
+      <p class="cta__alt">
+        Prefer a full page?
+        <a routerLink="/waitlist" class="cta__alt-link">Go to the waitlist →</a>
+      </p>
+    </div>
+  </div>
+</section>

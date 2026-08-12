@@ -1,0 +1,31 @@
+<section id="organizers" class="section organizers">
+  <div class="section__inner organizers__inner">
+    <div appScrollReveal class="organizers__intro">
+      <span class="eyebrow organizers__eyebrow">For organizers</span>
+      <h2 class="organizers__title">
+        Run the night, not the spreadsheet.
+      </h2>
+      <p class="organizers__lede">
+        Create events, mint a hashtag, sell tickets, and watch your story feed
+        fill up as the crowd arrives. Vibin gives organizers the tools to host
+        without the chaos.
+      </p>
+      <a routerLink="/waitlist" class="btn-primary organizers__cta">
+        <span>Start hosting</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div appScrollReveal [revealStagger]="true" class="organizers__grid">
+      @for (cap of capabilities; track cap.title) {
+        <article class="org-card">
+          <div class="org-card__icon" aria-hidden="true">{{ cap.emoji }}</div>
+          <div>
+            <h3 class="org-card__title">{{ cap.title }}</h3>
+            <p class="org-card__text">{{ cap.description }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

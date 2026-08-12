@@ -1,0 +1,45 @@
+<footer class="footer" aria-label="Site footer">
+  <div class="section__inner footer__inner">
+    <div class="footer__brand">
+      <a href="/" class="footer__logo" aria-label="Vibin home">
+        <span class="footer__logo-mark" aria-hidden="true">
+          <span class="footer__logo-dot"></span>
+        </span>
+        <span class="footer__logo-name">Vibin</span>
+      </a>
+      <p class="footer__tagline">See the vibe. Decide tonight.</p>
+      <div class="footer__socials">
+        @for (social of socials; track social.label) {
+          <a
+            class="footer__social"
+            [href]="social.href"
+            [attr.aria-label]="social.label"
+            [title]="social.label"
+          >
+            <span aria-hidden="true">{{ social.icon }}</span>
+          </a>
+        }
+      </div>
+    </div>
+
+    <div class="footer__cols">
+      @for (col of columns; track col.heading) {
+        <nav class="footer__col" [attr.aria-label]="col.heading">
+          <h3 class="footer__col-heading">{{ col.heading }}</h3>
+          <ul class="footer__col-links">
+            @for (link of col.links; track link.label) {
+              <li>
+                <a class="footer__link" [href]="link.href">{{ link.label }}</a>
+              </li>
+            }
+          </ul>
+        </nav>
+      }
+    </div>
+  </div>
+
+  <div class="section__inner footer__bottom">
+    <span>© {{ year }} Vibin. All rights reserved.</span>
+    <span class="footer__made">Made in Accra 🇬🇭</span>
+  </div>
+</footer>

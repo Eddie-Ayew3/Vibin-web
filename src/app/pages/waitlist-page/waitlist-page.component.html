@@ -1,0 +1,79 @@
+<div class="wl">
+  <div class="wl__glow" aria-hidden="true">
+    <span class="orb wl__orb wl__orb--1"></span>
+    <span class="orb wl__orb wl__orb--2"></span>
+    <span class="orb wl__orb wl__orb--3"></span>
+  </div>
+
+  <a routerLink="/" class="wl__back" aria-label="Back to home">
+    <span aria-hidden="true">←</span> Back to home
+  </a>
+
+  <main class="wl__card" appScrollReveal>
+    <div class="wl__head">
+      <span class="eyebrow">
+        <span class="live-dot" aria-hidden="true"></span>
+        Early access · Accra
+      </span>
+      <h1 class="wl__title">Join the Vibin waitlist</h1>
+      <p class="wl__lede">
+        Be first to feel the vibe in Accra. Drop your email and we’ll let you in
+        the moment we go live.
+      </p>
+    </div>
+
+    @if (status() !== 'success') {
+      <form class="wl__form" (ngSubmit)="submit()" novalidate>
+        <label for="wl-email" class="wl__label">Email address</label>
+        <div class="wl__field">
+          <input
+            id="wl-email"
+            type="email"
+            class="wl__input"
+            placeholder="you@example.com"
+            autocomplete="email"
+            [value]="email()"
+            (input)="updateEmail($any($event.target).value)"
+            [attr.aria-invalid]="status() === 'error'"
+            [disabled]="status() === 'loading'"
+          />
+          <button
+            type="submit"
+            class="btn-primary wl__submit"
+            [disabled]="status() === 'loading'"
+          >
+            @if (status() === 'loading') {
+              <span class="wl__spinner" aria-hidden="true"></span>
+              <span>Joining…</span>
+            } @else {
+              <span>Join the waitlist</span>
+              <span aria-hidden="true">→</span>
+            }
+          </button>
+        </div>
+
+        @if (status() === 'error' && message()) {
+          <p class="wl__msg wl__msg--error" role="alert">{{ message() }}</p>
+        }
+      </form>
+    } @else {
+      <div class="wl__success" role="status">
+        <div class="wl__success-icon" aria-hidden="true">🎉</div>
+        <h2 class="wl__success-title">You’re on the list!</h2>
+        <p class="wl__success-text">{{ message() }}</p>
+        <button type="button" class="btn-ghost wl__reset" (click)="reset()">
+          Add another email
+        </button>
+      </div>
+    }
+
+    <ul class="wl__benefits">
+      @for (benefit of benefits; track benefit.label) {
+        <li class="wl__benefit">
+          <span class="wl__benefit-icon" aria-hidden="true">{{ benefit.emoji }}</span>
+          <span>{{ benefit.label }}</span>
+        </li>
+      }
+    </ul>
+  </main>
+</div>

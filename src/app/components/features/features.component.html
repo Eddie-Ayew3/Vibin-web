@@ -1,0 +1,22 @@
+<section id="features" class="section features">
+  <div class="section__inner">
+    <header appScrollReveal class="features__head">
+      <span class="eyebrow">Everything in one app</span>
+      <h2 class="features__title">Built for how Accra <span class="grad-brand-text">moves</span></h2>
+      <p class="features__lede">
+        From the live feed to mobile money tickets, every piece is tuned for the
+        way the city actually goes out.
+      </p>
+    </header>
+
+    <div appScrollReveal [revealStagger]="true" class="features__grid">
+      @for (feature of features; track feature.title) {
+        <article class="feature">
+          <div class="feature__icon" aria-hidden="true">{{ feature.emoji }}</div>
+          <h3 class="feature__title">{{ feature.title }}</h3>
+          <p class="feature__text">{{ feature.description }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

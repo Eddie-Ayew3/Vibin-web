@@ -1,0 +1,106 @@
+<section class="hero" aria-label="Vibin — see the vibe, decide tonight">
+  <!-- Ambient gradient orbs -->
+  <div class="hero__glow" aria-hidden="true">
+    <div #orb class="orb hero__orb hero__orb--1"></div>
+    <div #orb class="orb hero__orb hero__orb--2"></div>
+    <div #orb class="orb hero__orb hero__orb--3"></div>
+    <div class="hero__grid" aria-hidden="true"></div>
+  </div>
+
+  <div class="hero__inner section__inner">
+    <div class="hero__copy">
+      <span #reveal class="eyebrow hero__eyebrow">
+        <span class="live-dot" aria-hidden="true"></span>
+        Live event discovery · Accra
+      </span>
+
+      <h1 #reveal class="hero__title">
+        See the vibe.
+        <span class="grad-brand-text">Decide tonight.</span>
+      </h1>
+
+      <p #reveal class="hero__subtitle">
+        Don’t just read the flyer — <strong>watch it live.</strong> Vibin turns
+        checked-in attendees’ photos and clips into a real-time story feed, so
+        you can feel an event’s energy before you commit your night.
+      </p>
+
+      <div #reveal class="hero__ctas">
+        <a routerLink="/waitlist" class="btn-primary hero__cta-primary">
+          <span>Join the waitlist</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/#how-it-works" class="btn-ghost">
+          <span>See how it works</span>
+        </a>
+      </div>
+
+      <div #reveal class="hero__meta">
+        <div class="hero__meta-item">
+          <span class="hero__meta-value">Live</span>
+          <span class="hero__meta-label">story feeds</span>
+        </div>
+        <span class="hero__meta-divider" aria-hidden="true"></span>
+        <div class="hero__meta-item">
+          <span class="hero__meta-value">MoMo</span>
+          <span class="hero__meta-label">+ cards</span>
+        </div>
+        <span class="hero__meta-divider" aria-hidden="true"></span>
+        <div class="hero__meta-item">
+          <span class="hero__meta-value">QR</span>
+          <span class="hero__meta-label">check-in</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phone / story-ring mock -->
+    <div #reveal class="hero__mock" aria-hidden="true">
+      <div class="phone">
+        <div class="phone__notch"></div>
+        <div class="phone__screen">
+          <!-- Story header -->
+          <div class="story-head">
+            <div class="story-head__avatars">
+              <span #ring class="ring ring--live"></span>
+              <span #ring class="ring ring--1"></span>
+              <span #ring class="ring ring--2"></span>
+            </div>
+            <div class="story-head__live">
+              <span class="live-dot"></span>
+              <span>LIVE</span>
+            </div>
+          </div>
+
+          <!-- Story progress bars -->
+          <div class="story-bars">
+            <span class="story-bar story-bar--done"></span>
+            <span class="story-bar story-bar--active"></span>
+            <span class="story-bar"></span>
+            <span class="story-bar"></span>
+          </div>
+
+          <!-- Story content -->
+          <div class="story-frame story-frame--1">
+            <div class="story-frame__caption">#AfrochellaNight</div>
+            <div class="story-frame__meta">234 checked in</div>
+          </div>
+          <div class="story-frame story-frame--2">
+            <div class="story-frame__caption">The crowd is moving 🎶</div>
+          </div>
+
+          <!-- Bottom event card -->
+          <div class="story-card">
+            <div class="story-card__title">Afrochella Night Live</div>
+            <div class="story-card__place">Accra International Conference Centre</div>
+            <div class="story-card__btn">Get tickets</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div #reveal class="hero__scroll-hint" aria-hidden="true">
+    <span class="hero__scroll-text">Scroll</span>
+    <span class="hero__scroll-line"></span>
+  </div>
+</section>

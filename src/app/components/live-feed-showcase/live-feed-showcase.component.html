@@ -1,0 +1,96 @@
+<section id="live-feed" class="section live">
+  <div class="section__inner">
+    <header appScrollReveal class="live__head">
+      <span class="eyebrow">
+        <span class="live-dot" aria-hidden="true"></span>
+        The hero feature
+      </span>
+      <h2 class="live__title">
+        Don’t read the flyer. <span class="grad-brand-text">Watch it happen.</span>
+      </h2>
+      <p class="live__lede">
+        Eventbrite shows you a description and hopes you trust it. Vibin shows
+        you the room — live, from the people actually inside it.
+      </p>
+    </header>
+
+    <div class="live__stage">
+      <!-- Phone story viewer mock -->
+      <div appScrollReveal class="live__phone-wrap">
+        <div class="phone live__phone" aria-hidden="true">
+          <div class="phone__notch"></div>
+          <div class="phone__screen">
+            <!-- Story thumbnails row -->
+            <div class="thumbs">
+              @for (story of stories; track story.label) {
+                <div #thumb class="thumb" [class.thumb--live]="story.live">
+                  <div class="thumb__ring" [style.background]="story.grad"></div>
+                  <span class="thumb__label">{{ story.label }}</span>
+                  @if (story.live) {
+                    <span class="thumb__live"><span class="live-dot"></span>LIVE</span>
+                  } @else {
+                    <span class="thumb__count">{{ story.count }}</span>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Active story -->
+            <div class="viewer">
+              <div class="viewer__bars">
+                <span class="viewer__bar viewer__bar--done"></span>
+                <span class="viewer__bar viewer__bar--active"></span>
+                <span class="viewer__bar"></span>
+              </div>
+              <div class="viewer__frame">
+                <div class="viewer__caption">The crowd is moving 🎶 #AfrochellaNight</div>
+                <div class="viewer__reactions">
+                  <span class="viewer__reaction">🔥 1.2k</span>
+                  <span class="viewer__reaction">👏 840</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="viewer__event">
+              <div class="viewer__event-info">
+                <div class="viewer__event-title">Afrochella Night Live</div>
+                <div class="viewer__event-meta">234 checked in · happening now</div>
+              </div>
+              <div class="viewer__event-btn">Tickets</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison -->
+      <div appScrollReveal [revealStagger]="true" class="compare">
+        <div class="compare__card compare__card--old">
+          <div class="compare__badge">Eventbrite</div>
+          <h3 class="compare__title">Static listing. Trust the copy.</h3>
+          <ul class="compare__list">
+            <li>A paragraph about the event</li>
+            <li>A flyer photo from last year</li>
+            <li>No idea if anyone’s actually going</li>
+            <li>You commit blind — then hope</li>
+          </ul>
+        </div>
+
+        <div class="compare__arrow" aria-hidden="true">→</div>
+
+        <div class="compare__card compare__card--vibin">
+          <div class="compare__badge compare__badge--vibin">Vibin</div>
+          <h3 class="compare__title">Watch it happen, live.</h3>
+          <ul class="compare__list">
+            <li>Live stories from checked-in attendees</li>
+            <li>See the crowd, the sound, the energy</li>
+            <li>Know who’s there before you go</li>
+            <li>Decide with your eyes, not a guess</li>
+          </ul>
+          <a routerLink="/waitlist" class="btn-primary compare__cta">
+            <span>See the vibe first</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

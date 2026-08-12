@@ -1,0 +1,23 @@
+<section id="how-it-works" class="section how">
+  <div class="section__inner">
+    <header appScrollReveal class="how__head">
+      <span class="eyebrow">How it works</span>
+      <h2 class="how__title">From hashtag to <span class="grad-brand-text">live vibe</span> in 4 steps</h2>
+      <p class="how__lede">
+        No more trusting a flat flyer. Vibin turns the crowd at an event into a
+        live story you can actually watch.
+      </p>
+    </header>
+
+    <ol appScrollReveal [revealStagger]="true" class="how__grid">
+      @for (step of steps; track step.number) {
+        <li class="how__card">
+          <div class="how__card-num" aria-hidden="true">{{ step.number }}</div>
+          <div class="how__card-emoji" aria-hidden="true">{{ step.emoji }}</div>
+          <h3 class="how__card-title">{{ step.title }}</h3>
+          <p class="how__card-text">{{ step.description }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
